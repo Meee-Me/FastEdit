@@ -54,8 +54,8 @@
     }
     if (on) {
       const n = nameOf(mcpAgent);
-      return { name: n, status: "Connected · messages go to " + n, foot: `${n} is connected through your link. What you type here is sent to ${n}. If ${n} doesn't pick it up in a few seconds, Fast Edit AI does it. For ${n} to answer every time on its own, add an API key.`, placeholder: `Ask ${n}…`,
-        welcome: `${n} is connected. Type what you want here, then tell ${n} (in ${appOf(mcpAgent)}) to “check Fast Edit”. If ${n} doesn't pick it up after a few seconds, Fast Edit AI does it.` };
+      return { name: n, status: "Connected · messages go to " + n, foot: `${n} is connected through your link. What you type here is sent to ${n}. If ${n} doesn't pick it up in a few seconds, Max does it. For ${n} to answer every time on its own, add an API key.`, placeholder: `Ask ${n}…`,
+        welcome: `${n} is connected. Type what you want here, then tell ${n} (in ${appOf(mcpAgent)}) to “check Fast Edit”. If ${n} doesn't pick it up after a few seconds, Max does it.` };
     }
     return null;
   }
@@ -92,13 +92,13 @@
     const n = nameOf(mcpAgent), id = ++seq;
     inbox.push({ seq: id, at: new Date().toISOString(), mode: m, text: String(text).slice(0, 600) }); inbox = inbox.slice(-6); store.set("fastedit.claude.seq", String(seq));
     pending.set(id, setTimeout(() => fallback(id, String(text), m), FALLBACK_MS));
-    return { text: `Sent to ${n}. Tell ${n} (in ${appOf(mcpAgent)}) to **check Fast Edit** and it acts on this. If it hasn't picked this up in ${Math.round(FALLBACK_MS / 1000)} seconds, Fast Edit AI does it for you.` };
+    return { text: `Sent to ${n}. Tell ${n} (in ${appOf(mcpAgent)}) to **check Fast Edit** and it acts on this. If it hasn't picked this up in ${Math.round(FALLBACK_MS / 1000)} seconds, Max does it for you.` };
   }
-  async function fallback(id, text, m) { // the AI didn't read the message in time, so Fast Edit AI does it
+  async function fallback(id, text, m) { // the AI didn't read the message in time, so Max does it
     pending.delete(id); const i = inbox.findIndex((x) => x.seq === id); if (i < 0) return; inbox.splice(i, 1);
     const c = window.FEChat.get(m); if (!c) return;
-    try { const rep = await c.run(text); await c.say({ ...rep, text: `${nm()} hasn't picked this up, so Fast Edit AI did it:\n\n${rep.text || "Done."}` }); }
-    catch (e) { await c.say({ text: `${nm()} hasn't picked this up, and Fast Edit AI couldn't do it: ${e && e.message ? e.message : "unknown error"}` }); }
+    try { const rep = await c.run(text); await c.say({ ...rep, text: `${nm()} hasn't picked this up, so Max did it:\n\n${rep.text || "Done."}` }); }
+    catch (e) { await c.say({ text: `${nm()} hasn't picked this up, and Max couldn't do it: ${e && e.message ? e.message : "unknown error"}` }); }
   }
   function markRead(upTo) { // the AI read its inbox: no fallback for those messages
     const read = inbox.filter((x) => x.seq <= upTo); if (!read.length) return;
@@ -170,7 +170,7 @@
 
 You can see their work and change it with the editor's tools. Use your own judgment, taste and creativity: plan the work, write the words, choose the colors, timing and music, and make something good, the way you would if you were editing it yourself. Look at the result when it matters.
 
-Two things about the editor: its tools make precise changes (text, colors, shapes, layers, a scene-by-scene video maker, an exact timeline editor, free music and sounds), and fastedit_do hands a short request to a small built-in assistant for things only it can do (remove or blur a background, animated effects like snow or confetti, thumbnails). Music and photos from the Marketplace are free Creative Commons or original, never copyrighted songs.`;
+Two things about the editor: its tools make precise changes (text, colors, shapes, layers, a scene-by-scene video maker, an exact timeline editor, free music and sounds), and fastedit_do hands a short request to Max, a small built-in assistant, for things only it can do (remove or blur a background, animated effects like snow or confetti, thumbnails). Music and photos from the Marketplace are free Creative Commons or original, never copyrighted songs.`;
   let TOOLS = [], LABELS_ = {};
   async function ensureTools() { const m = await loadTools(); TOOLS = m.TOOLS.map((t) => ({ name: t.name, description: t.description, input_schema: t.inputSchema })); LABELS_ = m.LABELS; }
   const imgBlock = (b64) => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: b64 } });
@@ -189,7 +189,7 @@ Two things about the editor: its tools make precise changes (text, colors, shape
       const req = String(a.request || "").slice(0, 1000).trim(); if (!req) return { text: "Give a request, like \"make it warmer\".", error: true };
       const c = window.FEChat.get(m); const rep = await c.run(req);
       const tag = rep.tags && rep.tags.length ? ` (${rep.tags.join(", ")})` : "";
-      return { text: `${rep.text || "Done."}${tag}${rep.chips && rep.chips.length ? `\nFast Edit AI suggests: ${rep.chips.join(" | ")}` : ""}\n\n${describe()}`, image: shot(768) };
+      return { text: `${rep.text || "Done."}${tag}${rep.chips && rep.chips.length ? `\nMax suggests: ${rep.chips.join(" | ")}` : ""}\n\n${describe()}`, image: shot(768) };
     }
     return await window.FEAgent.call(name, a);
   }
@@ -319,13 +319,13 @@ Two things about the editor: its tools make precise changes (text, colors, shape
     b.innerHTML = `
       <p class="clm-lead">Connect an <b>AI</b> to Fast Edit. It sees your photo or video and edits it with its own judgment: ask it to “make a cool video about my trip”, “design a poster” or “cut this to 15 seconds”. It plans the scenes, writes the text, picks colors and music, and edits the timeline itself.</p>
       <div class="label">1. Chat with an AI right here</div>
-      <p class="hint" style="margin-top:0">Replaces Fast Edit AI in the chat panel. ${hint} The key is for that service's own account (a subscription like ChatGPT Plus or claude.ai doesn't include it, and every message is billed to the account). The key stays in this browser and goes only to ${esc(vendorOf(prov))}, along with your messages and a small screenshot of your work.</p>
+      <p class="hint" style="margin-top:0">Replaces Max in the chat panel. ${hint} The key is for that service's own account (a subscription like ChatGPT Plus or claude.ai doesn't include it, and every message is billed to the account). The key stays in this browser and goes only to ${esc(vendorOf(prov))}, along with your messages and a small screenshot of your work.</p>
       <div class="clm-field"><label for="clmProv">AI</label><select id="clmProv">${opt("p", prov)}</select></div>
       ${fields}
       ${has ? `<div class="clm-row"><label class="check"><input type="checkbox" id="clmUseKey" ${active === prov ? "checked" : ""}> ${esc(n)} answers in the chat panel</label><button class="btn sm" id="clmKeyDel">Remove key</button></div>${keyMsg}`
         : `<div class="clm-link"><input type="password" id="clmKey" placeholder="Paste your API key (${esc(P.keyHint)})" autocomplete="off" aria-label="${esc(n)} API key"><button class="btn sm primary" id="clmKeySave">Save</button></div>${keyMsg}`}
       <div class="label" style="margin-top:18px">2. Or: let an AI app edit this tab (private link)</div>
-      <p class="hint" style="margin-top:0">An AI app can't be woken up from here: it acts when you talk to it. With the link on, what you type in Fast Edit waits for the AI to read it (tell it to “check Fast Edit”); if it doesn't within a few seconds, Fast Edit AI does it. For an AI that answers every message on its own, use an API key in section 1.</p>
+      <p class="hint" style="margin-top:0">An AI app can't be woken up from here: it acts when you talk to it. With the link on, what you type in Fast Edit waits for the AI to read it (tell it to “check Fast Edit”); if it doesn't within a few seconds, Max does it. For an AI that answers every message on its own, use an API key in section 1.</p>
       <div class="clm-field"><label for="clmAgent">AI app</label><select id="clmAgent">${opt("a", mcpAgent)}</select></div>
       <div class="clm-row"><label class="check"><input type="checkbox" id="clmOn" ${on ? "checked" : ""}> Allow ${esc(mn)} to use this tab</label><span id="clmStatus" class="clm-status ${statusInfo()[0]}">${esc(statusInfo()[1])}</span></div>
       <div class="label">Your private connector link</div>
@@ -350,7 +350,7 @@ Two things about the editor: its tools make precise changes (text, colors, shape
       keyErr = ""; setf(prov, "key", v); active = prov; store.set("fastedit.ai.active", active); hist.photo = []; hist.video = []; brand(); noteAll(`${nameOf(prov)} now answers in this panel`); render();
     };
     const uk = $("#clmUseKey");
-    if (uk) uk.onchange = (e) => { active = e.target.checked ? prov : active === prov ? "" : active; store.set("fastedit.ai.active", active); hist.photo = []; hist.video = []; brand(); noteAll(active ? `${nameOf(active)} now answers in this panel` : "Fast Edit AI answers in this panel again"); render(); };
+    if (uk) uk.onchange = (e) => { active = e.target.checked ? prov : active === prov ? "" : active; store.set("fastedit.ai.active", active); hist.photo = []; hist.video = []; brand(); noteAll(active ? `${nameOf(active)} now answers in this panel` : "Max answers in this panel again"); render(); };
     const kd = $("#clmKeyDel");
     if (kd) kd.onclick = () => { store.del(`fastedit.ai.${prov}.key`); if (active === prov) { active = ""; store.set("fastedit.ai.active", ""); } hist.photo = []; hist.video = []; keyErr = ""; brand(); render(); FE.toast("Key removed from this browser"); };
     $("#clmCopy").onclick = async () => { try { await navigator.clipboard.writeText(link()); FE.toast("Link copied"); } catch { const i = $("#clmLink"); i.focus(); i.select(); FE.toast("Select the link and copy it"); } };

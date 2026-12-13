@@ -282,7 +282,7 @@ body.v-exporting .vstage .transport, body.v-exporting #vTimeline { pointer-event
 .wheel input { width: 100%; }
 .scope { width: 100%; aspect-ratio: 2; background: #0b0c0e; border-radius: 6px; border: 1px solid var(--line); }
 
-/* Chat with Fast Edit AI */
+/* Chat with Max */
 .tabpane.chat-pane { padding: 0; gap: 0; overflow: hidden; }
 #photoChat, #videoChat { flex: 1; min-height: 0; display: flex; }
 .chat { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
@@ -522,9 +522,9 @@ body.claude-on #aboutAI { display: none; }
 
     <div class="tabpane chat-pane" id="pane-ai">
       <div id="photoChat"></div>
-      <details class="about" id="aboutAI"><summary>About Fast Edit AI</summary>
+      <details class="about" id="aboutAI"><summary>About Max</summary>
         <div class="about-body">
-          <p>Fast Edit AI is built from scratch and runs on your device. Nothing is uploaded.</p>
+          <p>Max is built from scratch and runs on your device. Nothing is uploaded.</p>
           <ul>
             <li><b>Language model:</b> a neural network that reads your request (words and letter patterns, so typos are fine) and picks from <span id="statIntents">47</span> editing skills. It has <span id="statParams">~100k</span> parameters and is trained in your browser each time the page loads (<span id="statTrain">…</span>).</li>
             <li><b>Vision:</b> measures exposure, contrast, clipping and color cast, finds the palette, the subject (where the eye goes), the main light and the horizon.</li>
@@ -1403,8 +1403,8 @@ let photoChat = null;
 function mountPhotoChat() {
   photoChat = FEChat.mount($("#photoChat"), {
     mode: "photo",
-    placeholder: "Message Fast Edit AI…",
-    welcome: "Hi! I'm **Fast Edit AI**. I can edit this photo for you, answer questions about any tool, or critique your picture. What would you like to do?",
+    placeholder: "Message Max…",
+    welcome: "Hi! I'm **Max**. I can edit this photo for you, answer questions about any tool, or critique your picture. What would you like to do?",
     starters: ["Auto-enhance", "Blur the background", "Make a thumbnail", "Critique this photo", "What can you do?"],
     edit: photoEdit,
     undo: () => { const had = !$("#btnUndo").disabled; if (had) doUndo(); return had; },
@@ -1498,7 +1498,7 @@ async function applyPlan(p) {
   renderLayers(); render();
   return extra;
 }
-/* ---------- Fast Edit AI status ---------- */
+/* ---------- Max status ---------- */
 function renderAIStatus(pct) {
   const text = FastAI.ready ? `Ready · on your device · ${Math.round(FastAI.stats.params / 1000)}k parameters` : `Learning on your device… ${Math.round((pct || 0) * 100)}%`;
   for (const m of ["photo", "video"]) FEChat.get(m)?.setStatus(text, FastAI.ready ? "ok" : "");

@@ -1,8 +1,8 @@
 # Fast Edit
 
-A photo **and video** editor that runs in the browser, with **its own AI, built from scratch**. Fast Edit AI runs entirely on your device: there's no account and no API key, and your photos never leave your computer.
+A photo **and video** editor that runs in the browser, with **its own AI, built from scratch**. Max runs entirely on your device: there's no account and no API key, and your photos never leave your computer.
 
-## Fast Edit AI
+## Max
 
 Everything lives in [`fastai.js`](fastai.js), with no libraries or outside services.
 
@@ -16,14 +16,14 @@ Everything lives in [`fastai.js`](fastai.js), with no libraries or outside servi
 
 Try: `warmer with a soft vignette`, `cinematic teal & orange, crop to 16:9`, `add a caption that says "Hello"`, `remove the background`, `add birds and a crescent moon`, `make it snow`.
 
-## Chat with Fast Edit AI
+## Chat with Max
 
-The AI tab is a chat, in the style of ChatGPT or Claude, with one conversation for photos and one for videos. Fast Edit AI decides whether each message is conversation or an edit:
+The AI tab is a chat, in the style of ChatGPT or Claude, with one conversation for photos and one for videos. Max decides whether each message is conversation or an edit:
 
 - **Edits**: "make it warmer and add a vignette", "blur the background", "trim the first 2 seconds", "vertical for TikTok".
 - **Follow-ups**: "stronger", "a bit less", "undo that".
 - **Questions**: "how do I crop?", "how do I export?", "is my photo uploaded anywhere?" are answered from a built-in guide to Fast Edit.
-- **Attach files**: tap 📎 in the chat (or drop files on it) to give Fast Edit AI your videos, photos and a song. Send them with a request like "make a video about my trip to Rome", or with no message, and it adds them and edits everything into a finished video with a thumbnail. In Photo mode, attaching a photo opens it and carries out any request you sent with it.
+- **Attach files**: tap 📎 in the chat (or drop files on it) to give Max your videos, photos and a song. Send them with a request like "make a video about my trip to Rome", or with no message, and it adds them and edits everything into a finished video with a thumbnail. In Photo mode, attaching a photo opens it and carries out any request you sent with it.
 - **Editing by itself**: "edit it for me" (optionally "…about my trip to Rome" or "…in 30 seconds") does the whole edit of your footage on its own: splits scenes, keeps the best parts of long videos, removes silent pauses, cleans up and evens out the sound, balances the color, adds a slow zoom to photos, crossfades on every cut, a title intro, fades, and music ducking. Then it makes a thumbnail. It's all one Undo step.
 - **Thumbnails**: "make a thumbnail" (or "…called \"My Trip\"") picks the most eye-catching frame (sharp, colorful, well exposed, with a clear subject), punches up the color, outlines the subject when there is one, and sets a big bold title at 1280 × 720. It appears in the chat with **Download** and **Edit in Photo mode** buttons, where the title is its own layer. In Photo mode it turns the current photo into a thumbnail.
 - **Creating**: "make a video about Fast Edit" builds an animated title-card video when there's no footage, or edits your footage with that title when there is; "make a poster about Summer Sale" designs a poster from your photo.
@@ -62,7 +62,7 @@ Switch to **Video** at the top. Everything runs on your device in [`video.js`](v
 - **Timeline**: zoom in and out (Ctrl + scroll), drag clip edges to trim, and see each clip's sound as a waveform.
 - **Smart shortening:** "make it 15 seconds" keeps the moments with the most movement, sound and color, in order. "Keep the first 10 seconds" or "keep 3 to 8 seconds" still cut exactly.
 - **Scene detection:** finds hard cuts by comparing frames and splits the timeline there.
-- **Fast Edit AI:** understands requests like "trim the first 2 seconds, slow motion and fade in", "cinematic and vertical for TikTok", "split at scene changes", "speed up 2x and mute", or "falling snow and a caption that says “Winter”".
+- **Max:** understands requests like "trim the first 2 seconds, slow motion and fade in", "cinematic and vertical for TikTok", "split at scene changes", "speed up 2x and mute", or "falling snow and a caption that says “Winter”".
 - **Export:** 480p, 720p or 1080p at 30 fps as MP4.
   - **Frame by frame (exact)**, the default where the browser supports WebCodecs: each frame is rendered and encoded individually, the sound is mixed offline (clips at their speed with the sound effects, music with fades and ducking), and it keeps working if you switch tabs. Titles, photos and effects render faster than real time; camera footage is usually slower, because each frame is located individually in the source.
   - **Real time**: records the video while it plays through once. Keep the tab visible.
@@ -85,7 +85,7 @@ Switch to **Video** at the top. Everything runs on your device in [`video.js`](v
 - **Looks**, **Effects**, **Templates** (several AI steps in one go) and **Fonts** (Google Fonts).
 - **Credits**: every Creative Commons item you use is listed with the credit its license asks for. You can copy the list or add it to the end of the video. "Commercial use OK" (on by default) hides non-commercial licenses. Nothing is No-Derivatives.
 
-Fast Edit AI uses the Marketplace too:
+Max uses the Marketplace too:
 
 - "find upbeat music" or "find a different song" picks a song close to the video's length.
 - "compose cinematic music" writes an original track.
@@ -127,10 +127,10 @@ Whichever way it connects, the AI works as itself. It gets precise tools (`agent
 The sections below describe both. The **Claude** button (menu bar in Photo mode, top right in Video mode) lets Claude see and edit your work in Fast Edit.
 
 - Turn on **Allow Claude to use this tab**, copy your private link, and in Claude add it under Settings → Connectors → Add custom connector.
-- Claude's tools: `fastedit_look` (screenshot plus what's open), `fastedit_do` (any request you could type in the chat, in plain English), `fastedit_undo`, `fastedit_mode` and `fastedit_result`. Claude looks at your picture and tells Fast Edit AI what to do.
+- Claude's tools: `fastedit_look` (screenshot plus what's open), `fastedit_do` (any request you could type in the chat, in plain English), `fastedit_undo`, `fastedit_mode` and `fastedit_result`. Claude looks at your picture and tells Max what to do.
 - It only works while Fast Edit is open in a tab with the switch on.
 - `api/mcp.mjs` is the connector (MCP over HTTP, one Vercel function). It passes commands through a small relay in Supabase (`supabase/claude-bridge.sql`, run once): the function queues a command, the open tab takes it, runs it and sends back a reply and a screenshot (small JPEG).
-- **Claude in the chat panel:** paste a Claude API key (console.anthropic.com, a separate account from claude.ai; messages are billed to it) in the same dialog and the chat panel becomes Claude itself: typed messages go to `claude-opus-5-5` straight from your browser (key kept in this browser only), with a small screenshot. Claude edits by telling the on-device Fast Edit AI what to do, then looks at the result. The browser build of the official SDK is in `vendor/anthropic-sdk.js` (Apache-2.0) and loads only when Claude is first used. Without a key, the built-in Fast Edit AI answers.
+- **Claude in the chat panel:** paste a Claude API key (console.anthropic.com, a separate account from claude.ai; messages are billed to it) in the same dialog and the chat panel becomes Claude itself: typed messages go to `claude-opus-5-5` straight from your browser (key kept in this browser only), with a small screenshot. Claude edits by telling the on-device Max what to do, then looks at the result. The browser build of the official SDK is in `vendor/anthropic-sdk.js` (Apache-2.0) and loads only when Claude is first used. Without a key, the built-in Max answers.
 - Your files stay in the browser. The link's secret code is the only thing connecting Claude to your tab, so treat it like a password. "Make a new link" replaces it.
 
 ## Deluxe account

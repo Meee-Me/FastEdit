@@ -2,7 +2,7 @@
  * Fast Edit — Video mode.
  * Timeline of clips (trim, split, reorder, speed), whole-video adjustments, framing with
  * smart subject-following, text + animated effect overlays, fades, audio, scene detection,
- * Fast Edit AI commands, and export through the browser's own recorder. Runs on-device.
+ * Max commands, and export through the browser's own recorder. Runs on-device.
  */
 (function () {
   "use strict";
@@ -1146,7 +1146,7 @@
   /* ================= AI (chat) ================= */
   async function videoEdit(req) {
     if (!V.clips.length) return { text: "Add a video first (tap **Add video**), then tell me what to do with it.", critique: true };
-    if (!AI.ready) { busy(true, "Fast Edit AI is learning…"); await AI.train(); busy(false); }
+    if (!AI.ready) { busy(true, "Max is learning…"); await AI.train(); busy(false); }
     pause(); await seek(P.t);
     const artish = /\b(draw|paint|generate|illustrat\w*|sketch|art|artwork)\b/i.test(req);
     const frame = mk(PW, PH); renderFrame(frame.getContext("2d"), PW, PH, P.t, { noOverlays: true });
@@ -1370,8 +1370,8 @@
   function mountVideoChat() {
     videoChat = window.FEChat.mount($("#videoChat"), {
       mode: "video",
-      placeholder: "Message Fast Edit AI, or attach videos…",
-      welcome: "Hi! I'm **Fast Edit AI**. Attach your videos, photos and music with 📎 (or drop them here) and I'll edit them into a finished video by myself, with a thumbnail. I can also edit your video step by step: trim and shorten it, add transitions and captions, grade the color, clean up the sound, or make a whole video from a topic. What should we make?",
+      placeholder: "Message Max, or attach videos…",
+      welcome: "Hi! I'm **Max**. Attach your videos, photos and music with 📎 (or drop them here) and I'll edit them into a finished video by myself, with a thumbnail. I can also edit your video step by step: trim and shorten it, add transitions and captions, grade the color, clean up the sound, or make a whole video from a topic. What should we make?",
       starters: ["Edit it for me", "Make a video about Fast Edit", "Make a thumbnail", "Vertical for TikTok", "What can you do?"],
       edit: videoEdit,
       undo: () => { const had = undoS.length > 0; if (had) undo(); return had; },

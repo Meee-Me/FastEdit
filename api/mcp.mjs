@@ -68,7 +68,7 @@ async function callTool(s, name, args) {
     if (!tab) return asText("Fast Edit isn't open. Ask the user to open https://fast-edit-nine.vercel.app, tap \"Connect AI\", and turn on the connection.", true);
     const open = Date.now() - new Date(tab.last_seen).getTime() < 20000, after = Number.isFinite(+args.after) ? +args.after : 0;
     const msgs = ((tab.info && tab.info.inbox) || []).filter((m) => m.seq > after);
-    if (msgs.length && open) { // tell the open tab these were read, so Fast Edit AI doesn't also do them
+    if (msgs.length && open) { // tell the open tab these were read, so Max doesn't also do them
       try { await rpc("fe_push", { p_session: s, p_tool: "inbox_read", p_args: { upto: msgs[msgs.length - 1].seq } }); } catch {}
     }
     const body = msgs.length ? msgs.map((m) => `#${m.seq} (${m.mode} mode): ${m.text}`).join("\n") : "No new messages.";
@@ -92,7 +92,7 @@ async function handle(msg, s) {
     const want = params && params.protocolVersion;
     return rpcOk(id, { protocolVersion: VERSIONS.includes(want) ? want : VERSIONS[0], capabilities: { tools: { listChanged: false } },
       serverInfo: { name: "Fast Edit", version: "1.0.0" },
-      instructions: "Fast Edit is a photo and video editor running in the user's browser. Use fastedit_look to see their work. Then use your own judgment and creativity: the precise tools (text, colors, shapes, layers, a scene-by-scene video maker, an exact timeline editor, free music and sounds) let you make real edits, and fastedit_do hands short requests to a small built-in assistant for things only it can do (remove or blur a background, animated effects, thumbnails). Look again to check results." });
+      instructions: "Fast Edit is a photo and video editor running in the user's browser. Use fastedit_look to see their work. Then use your own judgment and creativity: the precise tools (text, colors, shapes, layers, a scene-by-scene video maker, an exact timeline editor, free music and sounds) let you make real edits, and fastedit_do hands short requests to Max, a small built-in assistant, for things only it can do (remove or blur a background, animated effects, thumbnails). Look again to check results." });
   }
   if (method === "ping") return rpcOk(id, {});
   if (method === "tools/list") return rpcOk(id, { tools: TOOLS });

@@ -1,6 +1,6 @@
 /*
- * Fast Edit — chat with Fast Edit AI, in the style of a modern AI assistant.
- * One conversation per mode (photo, video). Fast Edit AI decides whether a
+ * Fast Edit — chat with Max, in the style of a modern AI assistant.
+ * One conversation per mode (photo, video). Max decides whether a
  * message is conversation (answered in words) or an edit (carried out), and
  * remembers your last edit for follow-ups like "stronger", "a bit less" or "undo that".
  */
@@ -20,14 +20,14 @@
     host.innerHTML = `
       <div class="chat-head">
         <span class="chat-avatar">${BOLT}</span>
-        <div class="chat-who"><b>Fast Edit AI</b><span class="chat-status">Starting…</span></div>
+        <div class="chat-who"><b>Max</b><span class="chat-status">Starting…</span></div>
         <span class="agentdot"></span>
         <button class="btn sm ghost chat-new" type="button" title="Start a new conversation">New chat</button>
       </div>
-      <div class="chat-log" role="log" aria-live="polite" aria-label="Conversation with Fast Edit AI"></div>
+      <div class="chat-log" role="log" aria-live="polite" aria-label="Conversation with Max"></div>
       <form class="chat-composer">
         ${cfg.attach ? `<button class="chat-attach" type="button" aria-label="Attach files" title="${esc(cfg.attach.title)}"><svg viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l7.9-7.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input type="file" class="chat-file" multiple hidden accept="${esc(cfg.attach.accept)}">` : ""}
-        <textarea rows="1" aria-label="Message Fast Edit AI" placeholder="${esc(cfg.placeholder)}"></textarea>
+        <textarea rows="1" aria-label="Message Max" placeholder="${esc(cfg.placeholder)}"></textarea>
         <button class="chat-send" type="submit" aria-label="Send" title="Send (Enter)"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
       <div class="chat-foot">Runs on your device. Nothing you edit is uploaded.</div>`;
@@ -57,7 +57,7 @@
         textEl.innerHTML = html;
       }
       if (reply.image) {
-        const img = document.createElement("img"); img.className = "msg-img"; img.alt = reply.imageAlt || "Image made by Fast Edit AI";
+        const img = document.createElement("img"); img.className = "msg-img"; img.alt = reply.imageAlt || "Image made by Max";
         img.src = typeof reply.image === "string" ? reply.image : reply.image.toDataURL("image/jpeg", 0.88); body.append(img);
       }
       if (reply.embed && /^https:\/\/open\.spotify\.com\/embed\/track\/[A-Za-z0-9]{22}$/.test(reply.embed)) {
@@ -172,7 +172,7 @@
     function setBrand(b) {
       branded = b || null; host.classList.toggle("claude-brand", !!b); curAvatar = b ? SPARK : BOLT;
       box.placeholder = b ? (b.placeholder || "Ask Claude…") : cfg.placeholder;
-      box.setAttribute("aria-label", b ? "Ask Claude" : "Message Fast Edit AI"); log.setAttribute("aria-label", b ? "Conversation with Claude" : "Conversation with Fast Edit AI");
+      box.setAttribute("aria-label", b ? "Ask Claude" : "Message Max"); log.setAttribute("aria-label", b ? "Conversation with Claude" : "Conversation with Max");
       host.querySelectorAll(".msg.ai .chat-avatar").forEach((a) => (a.innerHTML = curAvatar));
       whoEl.textContent = b ? b.name : base.name; avatarEl.innerHTML = b ? SPARK : base.avatar; footEl.textContent = b ? b.foot : base.foot;
       if (b) { statusEl.textContent = b.status; dot.className = "agentdot ok"; } else { statusEl.textContent = "Ready · on your device"; dot.className = "agentdot ok"; }

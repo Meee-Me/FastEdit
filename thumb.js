@@ -1,5 +1,5 @@
 /*
- * Fast Edit — thumbnail designer used by Fast Edit AI (photo and video).
+ * Fast Edit — thumbnail designer used by Max (photo and video).
  * Picks the most interesting frame, punches up the colour, makes the subject
  * stand out and sets a big, bold title, at 1280×720.
  */

@@ -107,7 +107,7 @@
     const file = new File([toWav(r.buffer)], `${r.title} (Fast Edit original).wav`, { type: "audio/wav" });
     return { ...r, file };
   }
-  // A mood that suits a picture, from Fast Edit AI's image analysis.
+  // A mood that suits a picture, from Max's image analysis.
   function moodFor(A) {
     if (!A) return "upbeat";
     if (A.mean < 0.3) return A.colorfulness > 0.35 ? "energetic" : "cinematic";

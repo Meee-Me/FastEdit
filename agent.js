@@ -1,5 +1,5 @@
 /*
- * Fast Edit AI controls: what an AI (Claude, ChatGPT, ...) can do in the editor, from the tool
+ * Max controls: what an AI (Claude, ChatGPT, ...) can do in the editor, from the tool
  * definitions in agent-tools.mjs. Video operations live in video.js (FEVideo.agent); photo
  * operations are here. Every call returns { text, image? (a small screenshot), error? }.
  */

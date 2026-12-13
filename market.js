@@ -305,11 +305,11 @@
       b.innerHTML = `<div class="label">Looks · one tap to apply to your ${mode()}</div><div class="mkt-grid looks">${Object.entries(LOOKS).map(([n, a]) => `<button class="mkt-look" data-look="${esc(n)}"><span class="sw" style="background:${swatch(a)}"></span><b>${esc(n)}</b></button>`).join("")}</div>`;
       $$("[data-look]", b).forEach((x) => (x.onclick = () => { const a = { ...FE.DEF, ...LOOKS[x.dataset.look] }; if (mode() === "video") window.FEVideo.applyLook(a); else FE.applyLook(a); toast(`${x.dataset.look} applied`); }));
     } else if (t === "effects") {
-      b.innerHTML = `<div class="label">Effects · added by Fast Edit AI to your ${mode()}</div><div class="mkt-grid looks">${EFFECTS.map(([n, c]) => `<button class="mkt-look" data-cmd="${esc(c)}"><b>${esc(n)}</b></button>`).join("")}</div>`;
+      b.innerHTML = `<div class="label">Effects · added by Max to your ${mode()}</div><div class="mkt-grid looks">${EFFECTS.map(([n, c]) => `<button class="mkt-look" data-cmd="${esc(c)}"><b>${esc(n)}</b></button>`).join("")}</div>`;
       $$("[data-cmd]", b).forEach((x) => (x.onclick = () => runCommands([x.dataset.cmd])));
     } else if (t === "templates") {
       const list = TEMPLATES[mode()];
-      b.innerHTML = `<div class="label">Templates for ${mode() === "video" ? "videos" : "photos"} · Fast Edit AI does each step</div><div class="mkt-grid tpl">${list.map(([n, d, cmds], i) => `<div class="mkt-card"><b>${esc(n)}</b><span class="by">${esc(d)}</span><span class="steps">${cmds.map(esc).join(" → ")}</span><button class="btn sm primary" data-tpl="${i}">Use template</button></div>`).join("")}</div>`;
+      b.innerHTML = `<div class="label">Templates for ${mode() === "video" ? "videos" : "photos"} · Max does each step</div><div class="mkt-grid tpl">${list.map(([n, d, cmds], i) => `<div class="mkt-card"><b>${esc(n)}</b><span class="by">${esc(d)}</span><span class="steps">${cmds.map(esc).join(" → ")}</span><button class="btn sm primary" data-tpl="${i}">Use template</button></div>`).join("")}</div>`;
       $$("[data-tpl]", b).forEach((x) => (x.onclick = () => runCommands(list[+x.dataset.tpl][2])));
     } else if (t === "fonts") {
       b.innerHTML = `<div class="label">Fonts · free from Google Fonts (open licenses)</div><div class="mkt-grid looks">${FONTS.map((f) => `<button class="mkt-look font" data-font="${esc(f)}"><b>${esc(f)}</b><span class="by">Aa Bb 123</span></button>`).join("")}</div>`;
@@ -332,7 +332,7 @@
   const exp = $("#vpane-export"); if (exp) { const h = document.createElement("div"); h.className = "credits-host"; exp.append(h); }
   renderCredits();
 
-  /* ---------- Fast Edit AI ---------- */
+  /* ---------- Max ---------- */
   const MOOD_Q = { upbeat: "upbeat pop", chill: "chill lofi", cinematic: "cinematic", energetic: "energetic electronic", happy: "happy acoustic", dreamy: "ambient dreamy" };
   const MOOD_WORDS = /\b(upbeat|chill|lo-?fi|cinematic|epic|happy|sad|romantic|energetic|dreamy|ambient|calm|relaxing|piano|acoustic|rock|jazz|electronic|hip ?hop|dramatic|inspiring|corporate|funky|summer|travel|emotional|dance|orchestral|guitar)\b/gi;
   let triedMusic = new Set(), lastMusicQuery = null, lastStyleMood = null;
